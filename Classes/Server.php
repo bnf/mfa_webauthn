@@ -87,7 +87,11 @@ class Server
         private ?LoggerInterface $logger,
     ) {
         $this->coseAlgorithmManagerFactory = new ManagerFactory();
-        $this->coseAlgorithmManagerFactory->add('RS1', new RSA\RS1());
+        // RS1 (SHA-1) is kept for verifying assertions of legacy authenticators only;
+        // it is not part of $selectedAlgorithms and therefore never offered for registration.
+        // web-auth/cose-lib >= 4.7 emits an E_USER_WARNING (and >= 5.0 throws) unless the
+        // insecure algorithm is acknowledged explicitly.
+        $this->coseAlgorithmManagerFactory->add('RS1', new RSA\RS1(acknowledgeInsecureAlgorithm: true));
         $this->coseAlgorithmManagerFactory->add('RS256', new RSA\RS256());
         $this->coseAlgorithmManagerFactory->add('RS384', new RSA\RS384());
         $this->coseAlgorithmManagerFactory->add('RS512', new RSA\RS512());
