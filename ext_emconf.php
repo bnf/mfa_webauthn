@@ -6,12 +6,12 @@ $EM_CONF[$_EXTKEY] = [
     'state' => 'stable',
     'author' => 'Benjamin Franzke',
     'author_email' => 'benjaminfranzke@gmail.com',
-    'version' => '1.2.3',
+    'version' => '1.4.1',
     'clearCacheOnLoad' => true,
     'constraints' => [
         'depends' => [
-            'typo3' => '11.2.0-13.0.99',
-            'php' => '8.1.0-8.2.99'
+            'typo3' => '12.0.0-14.3.99',
+            'php' => '8.2.0-8.5.99'
         ],
         'suggests' => [
             'sf_yubikey' => '*',

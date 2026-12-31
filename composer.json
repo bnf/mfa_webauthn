@@ -2,6 +2,7 @@
     "name": "bnf/mfa-webauthn",
     "description": "WebAuthn Provider for TYPO3 Multi Factor Authentication",
     "type": "typo3-cms-extension",
+    "version": "1.4.1",
     "license": "GPL-3.0-or-later",
     "authors": [
         {
@@ -10,9 +11,13 @@
         }
     ],
     "require": {
-        "php": "^8.1",
-        "typo3/cms-core": "^11.2 || ^12.0 || ~13.0.0",
-        "web-auth/webauthn-lib": "^4.5"
+        "php": "^8.2",
+        "typo3/cms-core": "^12.0 || ^13.0 || ^14.0 || 15.0.x-dev",
+        "web-auth/webauthn-lib": "^5.3"
+    },
+    "suggest": {
+        "ext-bcmath": "bcmath or gmp are needed for webauthn",
+        "ext-gmp": "bcmath or gmp are needed for webauthn"
     },
     "autoload": {
         "psr-4": {
@@ -24,10 +29,22 @@
     },
     "extra": {
         "typo3/cms": {
+            "Package": {
+                "providesPackages": {
+                    "web-auth/webauthn-lib": ""
+                }
+            },
             "extension-key": "mfa_webauthn"
         }
     },
     "require-dev": {
-        "phpstan/phpstan": "^1.8"
+        "phpstan/phpstan": "^1.8",
+        "phpstan/phpstan-deprecation-rules": "*"
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        }
     }
 }
